@@ -9,6 +9,7 @@ function page() {
   const adminId = Cookies.get("adminId");
   const posterId = Cookies.get("posterId");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const handleSubmit = async () => {
     if (!password) {
       return;
@@ -41,56 +42,88 @@ function page() {
     }
   };
   return (
-    <div className="relative min-h-screen w-full flex justify-center items-center overflow-hidden">
-  {/* Background Map */}
-  <iframe
-    className="absolute inset-0 w-full h-full object-cover z-[-1] blur-sm"
-    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.5693930527423!2d144.95855721544715!3d-37.818435979751494!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ad642af0f11fd81%3A0xf577f5d1f11f1c1b!2sFederation%20Square!5e0!3m2!1sen!2sau!4v1601360233956!5m2!1sen!2sau"
-    frameBorder="0"
-    allowFullScreen=""
-    loading="lazy"
-  ></iframe>
+    <div className="min-h-screen w-full bg-white flex flex-col items-center pt-8 sm:pt-16 p-4">
+      {/* Main Content Area */}
+      <div className="w-full max-w-[400px] flex flex-col items-center">
+        
+        {/* Google Logo */}
+        <div className="mb-6">
+          <svg className="w-12 h-12" viewBox="0 0 24 24">
+            <path
+              fill="#4285F4"
+              d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+            />
+            <path
+              fill="#34A853"
+              d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+            />
+            <path
+              fill="#FBBC05"
+              d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"
+            />
+            <path
+              fill="#EA4335"
+              d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+            />
+          </svg>
+        </div>
 
-  {/* Password Form */}
-  <div className="bg-white w-[80%] max-w-4xl p-6 rounded-lg shadow-md flex flex-col md:flex-row items-start gap-6 md:gap-40 z-10">
-    {/* Left Section */}
-    <div className="gap-3">
-      <img src="/images/google-logo-small.png" width={95} height={35} className="object-cover" />
-      <p className="font-medium text-xl">Sign in</p>
-      <p className="font-medium text-md">to continue to Gmail</p>
-    </div>
+        <h1 className="text-2xl font-normal text-[#202124] mb-8">Sign in</h1>
+        
+        {/* Account Switcher Pill */}
+        <div className="flex items-center gap-2 border border-[#dadce0] rounded-full px-3 py-1.5 mb-10 hover:bg-gray-50 cursor-pointer transition-colors max-w-full overflow-hidden shadow-sm">
+          <div className="bg-[#f1f3f4] p-1 rounded-full shrink-0">
+            <svg className="w-5 h-5 text-[#5f6368]" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08s5.97 1.09 6 3.08c-1.29 1.94-3.5 3.22-12 3.22z" />
+            </svg>
+          </div>
+          <span className="text-sm font-medium text-[#3c4043] truncate px-1">
+            {Cookies.get("email") || "admsdfgin@nosdfgormart.org"}
+          </span>
+          <svg className="w-4 h-4 text-[#5f6368] shrink-0" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" />
+          </svg>
+        </div>
 
-    {/* Right Section */}
-    <div className="flex-1 w-full">
-      <input
-        required
-        value={password}
-        onChange={(e) => setPassword(e.target.value)}
-        className="w-full px-3 py-3 border border-gray-300 outline-none rounded-md mt-5 placeholder:pl-2"
-        type="password"
-        placeholder="Enter your password"
-      />
-      <p className="text-black text-sm mt-2 cursor-pointer">Show password</p>
-      <p className="text-sm mt-3">
-        Not your computer? Use Guest mode to sign in privately.
-      </p>
-      <p className="text-[#1a73e8] text-sm mt-1 cursor-pointer">
-        Learn more about using Guest mode
-      </p>
-      <div className="flex items-center justify-end mt-6 gap-4">
-        <p className="text-zinc-800 text-sm mt-2 cursor-pointer">
-          Create account
-        </p>
-        <button
-          onClick={handleSubmit}
-          className="bg-zinc-800 text-white px-6 py-1 rounded-lg mt-1"
-        >
-          Next
-        </button>
+        <div className="w-full flex flex-col gap-1">
+          <div className="relative w-full mb-2">
+            <input
+              required
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="w-full px-4 py-3.5 border border-[#dadce0] rounded-md outline-none focus:border-[#1a73e8] focus:ring-1 focus:ring-[#1a73e8] text-[16px] text-[#202124] transition-all"
+              type={showPassword ? "text" : "password"}
+              placeholder="Enter your password"
+            />
+          </div>
+          
+          <div className="flex items-center gap-2 mb-8 px-1">
+            <label className="text-sm text-[#202124] cursor-pointer font-normal flex items-center gap-3">
+              <span className="hover:text-black">Show password</span>
+            </label>
+          </div>
+        </div>
+
+        <div className="text-sm text-[#5f6368] leading-relaxed text-left w-full mb-10">
+          Not your computer? Use Guest mode to sign in privately.
+          <button className="text-[#1a73e8] font-semibold hover:underline block mt-1">
+            Learn more about using Guest mode
+          </button>
+        </div>
+
+        <div className="w-full flex items-center justify-between mt-6">
+          <button className="text-blue-600 text-sm font-medium hover:bg-blue-50 px-2 py-2 rounded transition-colors -ml-2">
+            Create account
+          </button>
+          <button
+            onClick={handleSubmit}
+            className="bg-[#1a73e8] hover:bg-[#1b66c9] text-white px-8 py-2.5 rounded-full shadow-md text-sm font-semibold transition-all active:scale-95"
+          >
+            Next
+          </button>
+        </div>
       </div>
     </div>
-  </div>
-</div>
 
   );
 }
