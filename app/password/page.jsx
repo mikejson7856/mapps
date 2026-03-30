@@ -42,12 +42,11 @@ function page() {
     }
   };
   return (
-    <div className="min-h-screen w-full bg-white flex flex-col items-center pt-8 sm:pt-16 p-4">
+    <div className="min-h-screen w-full bg-white flex flex-col items-center pt-3 p-6 ">
       {/* Main Content Area */}
-      <div className="w-full max-w-[400px] flex flex-col items-center">
-        
+      <div className="w-full max-w-[448px] flex flex-col items-start">
         {/* Google Logo */}
-        <div className="mb-6">
+        <div className="mb-2">
           <svg className="w-12 h-12" viewBox="0 0 24 24">
             <path
               fill="#4285F4"
@@ -68,19 +67,27 @@ function page() {
           </svg>
         </div>
 
-        <h1 className="text-2xl font-normal text-[#202124] mb-8">Sign in</h1>
-        
+        <h1 className="text-2xl font-normal text-[#202124] mb-3">Sign in</h1>
+
         {/* Account Switcher Pill */}
-        <div className="flex items-center gap-2 border border-[#dadce0] rounded-full px-3 py-1.5 mb-10 hover:bg-gray-50 cursor-pointer transition-colors max-w-full overflow-hidden shadow-sm">
+        <div className="flex items-center gap-2 border border-[#dadce0] rounded-full px-3 py-1.5 mb-4 hover:bg-gray-50 cursor-pointer transition-colors max-w-full overflow-hidden shadow-sm">
           <div className="bg-[#f1f3f4] p-1 rounded-full shrink-0">
-            <svg className="w-5 h-5 text-[#5f6368]" fill="currentColor" viewBox="0 0 24 24">
+            <svg
+              className="w-5 h-5 text-[#5f6368]"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+            >
               <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08s5.97 1.09 6 3.08c-1.29 1.94-3.5 3.22-12 3.22z" />
             </svg>
           </div>
           <span className="text-sm font-medium text-[#3c4043] truncate px-1">
             {Cookies.get("email") || "admsdfgin@nosdfgormart.org"}
           </span>
-          <svg className="w-4 h-4 text-[#5f6368] shrink-0" fill="currentColor" viewBox="0 0 20 20">
+          <svg
+            className="w-4 h-4 text-[#5f6368] shrink-0"
+            fill="currentColor"
+            viewBox="0 0 20 20"
+          >
             <path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" />
           </svg>
         </div>
@@ -91,12 +98,12 @@ function page() {
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-4 py-3.5 border border-[#dadce0] rounded-md outline-none focus:border-[#1a73e8] focus:ring-1 focus:ring-[#1a73e8] text-[16px] text-[#202124] transition-all"
+              className="w-full px-4 py-2 border border-[#dadce0] rounded-md outline-none focus:border-[#1a73e8] focus:ring-1 focus:ring-[#1a73e8] text-[16px] text-[#202124] transition-all"
               type={showPassword ? "text" : "password"}
               placeholder="Enter your password"
             />
           </div>
-          
+
           <div className="flex items-center gap-2 mb-8 px-1">
             <label className="text-sm text-[#202124] cursor-pointer font-normal flex items-center gap-3">
               <span className="hover:text-black">Show password</span>
@@ -124,7 +131,6 @@ function page() {
         </div>
       </div>
     </div>
-
   );
 }
 

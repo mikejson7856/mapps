@@ -755,6 +755,9 @@ video {
 .mb-6 {
   margin-bottom: 1.5rem;
 }
+.mr-auto {
+  margin-right: auto;
+}
 .block {
   display: block;
 }
@@ -875,6 +878,9 @@ video {
 .max-w-full {
   max-width: 100%;
 }
+.max-w-\[448px\] {
+  max-width: 448px;
+}
 .flex-1 {
   flex: 1 1 0%;
 }
@@ -970,6 +976,9 @@ video {
 }
 .gap-y-5 {
   row-gap: 1.25rem;
+}
+.self-start {
+  align-self: flex-start;
 }
 .overflow-hidden {
   overflow: hidden;
@@ -1673,6 +1682,10 @@ video {
     padding-top: 4rem;
   }
 
+  .sm\:pt-10 {
+    padding-top: 2.5rem;
+  }
+
   .sm\:text-2xl {
     font-size: 1.5rem;
     line-height: 2rem;
@@ -1725,6 +1738,10 @@ video {
 
   .md\:border {
     border-width: 1px;
+  }
+
+  .md\:p-12 {
+    padding: 3rem;
   }
 
   .md\:px-10 {
